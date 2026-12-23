@@ -176,7 +176,7 @@ See [Adding Translation Files](wordpress/atshift-article-composer/languages/READ
 
 ## Development and Build
 
-Use Node.js 24+ and PHP 8.2+ in your local development environment.
+Use Node.js 24+ and a PHP CLI supported by `composer.lock` (currently PHP 8.2–8.5) to rebuild the bundled dependencies. If your default PHP is newer, select a compatible CLI explicitly, for example `npm run build:php-deps -- --php /opt/homebrew/opt/php@8.3/bin/php`. The build-time lock and the installed plugin's runtime checks are separate.
 
 ```sh
 npm ci

@@ -10,7 +10,7 @@ const { values } = parseArgs({ options: {
   composer: { type: "string" }, php: { type: "string" }, help: { type: "boolean" },
 } });
 if (values.help) {
-  console.log("Usage: node scripts/build-php-deps.mjs [--composer /path/to/composer.phar] [--php /path/to/php]\nEnvironment: COMPOSER_BINARY, PHP_BINARY. Requires PHP 8.2+; installs only locked versions.\nWithout Composer on PATH, downloads a checksum-verified official PHAR into .local/tools.");
+  console.log("Usage: node scripts/build-php-deps.mjs [--composer /path/to/composer.phar] [--php /path/to/php]\nEnvironment: COMPOSER_BINARY, PHP_BINARY. Use a PHP version supported by composer.lock; locks are never updated by the build.\nWithout Composer on PATH, downloads a checksum-verified official PHAR into .local/tools.");
   process.exit(0);
 }
 
@@ -84,6 +84,9 @@ async function resolveComposer() {
 
 assert(Number(run(php, ["-r", "echo PHP_VERSION_ID;"], root, true)) >= 80200,
   "The dependency build requires PHP 8.2+.");
+// Keep Composer's env-php launcher on the same PHP runtime as PHP-Scoper.
+const phpExecutable = run(php, ["-r", "echo PHP_BINARY;"], root, true);
+env.PATH = [path.dirname(phpExecutable), env.PATH].filter(Boolean).join(path.delimiter);
 assert(await exists(path.join(root, "composer.lock")), "composer.lock is required; builds never resolve updates.");
 await mkdir(work, { recursive: true });
 const mutex = path.join(work, "build.lock");
@@ -97,6 +100,11 @@ try {
     [...composerArgs, "--no-interaction", "--no-plugins", "--no-scripts", ...args], cwd, capture);
   const composerIdentity = composer(["--version"], root, true);
   composer(["validate", "--strict", "--no-check-publish"]);
+  try {
+    composer(["check-platform-reqs", "--lock", "--no-dev"]);
+  } catch (cause) {
+    throw new Error("This build PHP does not satisfy composer.lock. Choose a supported PHP CLI with --php or PHP_BINARY; do not ignore platform requirements.", { cause });
+  }
   // Audit both runtime and build-time packages before executing the build tool.
   const audit = composer(["audit", "--locked", "--format=json"], root, true);
   await writeFile(path.join(work, "audit.json"), `${audit}\n`);

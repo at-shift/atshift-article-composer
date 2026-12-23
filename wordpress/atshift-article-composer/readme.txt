@@ -4,7 +4,7 @@ Tags: ai, mcp, publishing, structured-content
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -232,6 +232,9 @@ package, which also includes Japanese catalogs and the Japanese guide. Standard
 WordPress.org language packs remain supported.
 
 == Changelog ==
+
+= 1.0.3 =
+* Update the bundled OAuth token dependency. Existing connections do not need to be set up again.
 
 = 1.0.2 =
 * Clarified that compatible AI clients include ChatGPT, Claude and Gemini, while connection availability depends on the application, plan and region.

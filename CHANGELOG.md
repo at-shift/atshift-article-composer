@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3 - 2026-12-23
+
+- Update the bundled OAuth token dependency. Existing connections do not need to be set up again.
+- Use the selected PHP CLI consistently when rebuilding dependencies and check platform requirements before installation.
+
 ## 1.0.2 - 2026-11-26
 
 - Clarify that compatible AI clients include ChatGPT, Claude and Gemini, while connection availability depends on the application, plan and region.

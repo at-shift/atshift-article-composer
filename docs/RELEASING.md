@@ -25,6 +25,8 @@ npm run test:distribution
 node --test tests/update-handoff.test.mjs
 ```
 
+For the dependency build, use a PHP CLI supported by `composer.lock` (currently PHP 8.2–8.5). When the machine defaults to a newer PHP, pass `--php /path/to/php` after `npm run build:php-deps --`; do not ignore Composer platform checks.
+
 The development GitHub build adds only its updater and `Update URI`.
 Both builds include Japanese translations and the Japanese guide. Runtime code,
 schemas and dependencies must otherwise match. Source archives are not installable
